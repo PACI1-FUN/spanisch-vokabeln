@@ -16,7 +16,7 @@ Der Lernfortschritt wird auf jedem Gerät separat gespeichert.
 - `manifest.webmanifest`, `sw.js` – Web-App-Einstellungen und Offline-Betrieb
 - `icon-*.png`, `apple-touch-icon.png` – App-Symbol
 
-## Zweite App: Vokabeln in 4 Sprachen
-Im Ordner `sprachen/` liegt eine zweite App mit **Spanisch, Englisch, Französisch und Italienisch**
+## Zweite App: Vokabeln in 8 Sprachen
+Im Ordner `sprachen/` liegt eine zweite App mit **Spanisch, Englisch, Französisch, Italienisch, Portugiesisch, Ungarisch, Niederländisch und Irisch**
 (gleiche Themen und Funktionen, Sprachwahl oben in der grauen Kopfleiste):
 https://paci1-fun.github.io/spanisch-vokabeln/sprachen/

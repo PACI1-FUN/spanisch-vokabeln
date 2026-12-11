@@ -1,7 +1,7 @@
 {
-  "name": "Vokabeln – Spanisch, Englisch, Französisch, Italienisch",
+  "name": "Vokabeln – 8 Sprachen",
   "short_name": "Vokabeln",
-  "description": "Vokabeln in vier Sprachen mit Karteikarten, Quiz und Aussprache",
+  "description": "Vokabeln in acht Sprachen mit Karteikarten, Quiz und Aussprache",
   "lang": "de-CH",
   "start_url": "./",
   "scope": "./",
