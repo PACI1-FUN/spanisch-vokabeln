@@ -153,7 +153,7 @@
   <section id="list" class="hidden">
     <table class="list" id="table"></table>
   </section>
-  <p style="text-align:center;color:var(--muted);font-size:.75rem;margin:28px 0 8px">App-Version 18</p>
+  <p style="text-align:center;color:var(--muted);font-size:.75rem;margin:28px 0 8px">App-Version 19</p>
 </main>
 
 <script>
@@ -1012,6 +1012,8 @@ function showCard(){
   $("fWord").textContent = showEs ? cur.es : cur.de;
   $("fHint").textContent = flipped ? "" : "Tippen zum Umdrehen";
   $("known").disabled = $("again").disabled = !flipped;
+  // Aussprache erst, wenn das Wort in der Fremdsprache sichtbar ist (sonst würde sie die Lösung verraten)
+  $("speak").disabled = !showEs;
 }
 $("flash").onclick = () => { flipped = !flipped; showCard(); };
 $("dirBtn").onclick = () => {
@@ -1087,7 +1089,7 @@ function speak(text){
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden && "speechSynthesis" in window) { try { speechSynthesis.cancel(); } catch(e) {} }
 });
-$("speak").onclick = () => speak(cur.es);
+$("speak").onclick = () => { if (!$("speak").disabled) speak(cur.es); }
 
 function rate(known){
   if (!flipped) return;
