@@ -159,7 +159,7 @@
   <section id="list" class="hidden">
     <table class="list" id="table"></table>
   </section>
-  <p style="text-align:center;color:var(--muted);font-size:.75rem;margin:28px 0 8px">App-Version 5</p>
+  <p style="text-align:center;color:var(--muted);font-size:.75rem;margin:28px 0 8px">App-Version 6</p>
 </main>
 
 <script>
@@ -673,7 +673,10 @@ const LANGS = {
   pt: {name:"Portugiesisch", native:"Português", flag:"🇵🇹", voice:"pt-PT"},
   hu: {name:"Ungarisch",   native:"Magyar",   flag:"🇭🇺", voice:"hu-HU"},
   nl: {name:"Niederländisch", native:"Nederlands", flag:"🇳🇱", voice:"nl-NL"},
-  ga: {name:"Irisch",      native:"Gaeilge",  flag:"🇮🇪", voice:null} // iPhone/iPad haben keine irische Stimme: keine Aussprache
+  // iPhone/iPad haben keine irische Stimme: die Aussprache öffnet stattdessen die Tonaufnahmen
+  // von Muttersprachlern auf teanglann.ie (Pronunciation Database, drei Dialekte; braucht Internet)
+  ga: {name:"Irisch",      native:"Gaeilge",  flag:"🇮🇪", voice:null,
+       link: w => "https://www.teanglann.ie/en/fuaim/" + encodeURIComponent(w.split("↔")[0].trim())}
 };
 
 // Eigene Bilder (SVG) für Wörter, bei denen ein Emoji nicht genügt
@@ -996,10 +999,9 @@ const dirLabel = () => "Richtung: " + (esToDe ? L().name + " → Deutsch" : "Deu
 function applyLang(){
   document.title = L().name + " Vokabeln";
   $("dirBtn").textContent = dirLabel();
-  // Ohne Stimme für die Sprache (Irisch) die Aussprache-Knöpfe ausblenden
-  const canSpeak = !!L().voice;
-  $("speak").style.display = canSpeak ? "" : "none";
-  $("qSpeak").style.display = canSpeak ? "" : "none";
+  // Ohne Stimme (Irisch): Knopf öffnet die Aussprache auf teanglann.ie
+  const label = L().voice ? "🔊 Aussprache" : "🔊 Aussprache (teanglann.ie)";
+  $("speak").textContent = label; $("qSpeak").textContent = label;
 }
 langSel.onchange = () => {
   state.lang = langSel.value; save(); deck = []; roundOn = false;
@@ -1109,7 +1111,7 @@ function speechHint(){
 }
 let currentUtterance = null; // Verweis behalten, sonst bricht Safari die Ausgabe teils ab
 function speak(text){
-  if (!L().voice) return;
+  if (!L().voice) { if (L().link) window.open(L().link(text), "_blank", "noopener"); return; }
   if (!("speechSynthesis" in window)) { speechHint(); return; }
   const synth = window.speechSynthesis;
   // Das Zeichen «↔» bei Gegenteilen nicht mitlesen, sondern als kurze Pause sprechen

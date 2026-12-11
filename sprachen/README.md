@@ -2,7 +2,7 @@
 
 Web-App zum Lernen von Vokabeln auf **Spanisch, Englisch, Französisch, Italienisch, Portugiesisch, Ungarisch, Niederländisch und Irisch** mit Karteikarten, Quiz und Aussprache.
 39 Themen, rund 1200 Wörter pro Sprache, mit Bildern. Die Sprache wird oben in der grauen Kopfleiste gewählt.
-Für Irisch gibt es keine Aussprache, weil iPhone und iPad keine irische Stimme haben.
+Für Irisch öffnet der Aussprache-Knopf die Tonaufnahmen von Muttersprachlern auf teanglann.ie (iPhone und iPad haben keine irische Stimme; braucht Internet).
 
 ## Auf iPhone oder iPad installieren
 1. Die Adresse der App in **Safari** öffnen.
